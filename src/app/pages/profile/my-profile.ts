@@ -89,7 +89,7 @@ type SettingKey = keyof NotificationSettings;
     .settings-section h3 { font-size: 0.85rem; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; letter-spacing: 0.03em; }
     .setting-item { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--border); font-size: 0.95rem; }
     .setting-item.dim span { opacity: 0.5; }
-    .toggle { width: 48px; height: 28px; background: #cbd5e1; border-radius: 14px; position: relative; cursor: pointer; border: none; flex-shrink: 0; transition: background 0.2s; }
+    .toggle { width: 48px; height: 28px; background: var(--border-strong); border-radius: 14px; position: relative; cursor: pointer; border: none; flex-shrink: 0; transition: background 0.2s; }
     .toggle.on { background: var(--primary); }
     .toggle::after { content: ""; position: absolute; width: 22px; height: 22px; background: white; border-radius: 50%; top: 3px; left: 3px; transition: 0.2s; }
     .toggle.on::after { left: 23px; }

@@ -59,7 +59,7 @@ import { ToastService } from './toast.service';
     .menu:hover { opacity: 1; }
     .post-body { padding: 0 16px 12px; font-size: 0.95rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
     .post-images { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
-    .post-images img { width: 100%; aspect-ratio: 1; object-fit: cover; cursor: zoom-in; background: #e2e8f0; }
+    .post-images img { width: 100%; aspect-ratio: 1; object-fit: cover; cursor: zoom-in; background: var(--border); }
     .post-images.single { grid-template-columns: 1fr; }
     .post-images.single img { aspect-ratio: 16/10; }
     .post-actions { display: flex; gap: 16px; padding: 12px 16px; border-top: 1px solid var(--border); font-size: 0.9rem; }

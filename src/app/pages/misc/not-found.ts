@@ -16,6 +16,6 @@ import { TranslatePipe } from '../../core/i18n/i18n';
       </div>
     </div>
   `,
-  styles: `.code { font-size: 4rem; font-weight: 800; color: #e2e8f0; line-height: 1; margin-bottom: 8px; }`,
+  styles: `.code { font-size: 4rem; font-weight: 800; color: var(--border); line-height: 1; margin-bottom: 8px; }`,
 })
 export class NotFoundPage {}

@@ -7,11 +7,11 @@
 .craftsman { padding: 16px; margin-bottom: 14px; }
 .top { display: flex; gap: 12px; align-items: flex-start; }
 .photo { width: 64px; height: 64px; border-radius: 12px; object-fit: cover; flex-shrink: 0; cursor: zoom-in; }
-.photo.placeholder { display: flex; align-items: center; justify-content: center; font-size: 30px; background: #f1f5f9; cursor: default; }
+.photo.placeholder { display: flex; align-items: center; justify-content: center; font-size: 30px; background: var(--surface-2); cursor: default; }
 .photo.dim { opacity: 0.5; }
 .main { flex: 1; min-width: 0; }
 .name { font-weight: 700; font-size: 1.02rem; }
-.trade-chip { display: inline-block; margin-top: 4px; font-size: 0.75rem; font-weight: 600; background: #eff6ff; color: var(--primary); padding: 2px 9px; border-radius: 20px; }
+.trade-chip { display: inline-block; margin-top: 4px; font-size: 0.75rem; font-weight: 600; background: var(--primary-soft); color: var(--primary); padding: 2px 9px; border-radius: 20px; }
 .added { font-size: 0.75rem; margin-top: 4px; }
 .owner-actions { display: flex; gap: 2px; }
 .owner-actions .icon-btn { width: 32px; height: 32px; font-size: 15px; }
@@ -22,7 +22,7 @@
 
 .footer { display: flex; align-items: center; gap: 12px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
 .recommend { border: 1.5px solid var(--border); background: white; border-radius: 20px; padding: 5px 14px; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
-.recommend.on { background: #eff6ff; border-color: var(--primary); color: var(--primary); }
+.recommend.on { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
 .count { font-size: 0.8rem; }
 
 .modal-overlay { align-items: flex-start; overflow-y: auto; }

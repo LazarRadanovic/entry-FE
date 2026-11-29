@@ -13,7 +13,7 @@ import { I18nService, Lang } from '../core/i18n/i18n';
     </div>
   `,
   styles: `
-    .switch { display: inline-flex; background: #e2e8f0; border-radius: 8px; padding: 2px; }
+    .switch { display: inline-flex; background: var(--border); border-radius: 8px; padding: 2px; }
     button {
       border: none; background: transparent; padding: 4px 9px; border-radius: 6px;
       font-size: 0.75rem; font-weight: 700; color: var(--muted); cursor: pointer; letter-spacing: 0.02em;

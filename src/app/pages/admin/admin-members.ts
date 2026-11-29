@@ -73,7 +73,7 @@ import { TranslatePipe, translate } from '../../core/i18n/i18n';
     .admin-section { margin-bottom: 28px; }
     .admin-section h2 { font-size: 1.1rem; margin-bottom: 12px; }
     .invite-box { padding: 18px; display: flex; gap: 10px; align-items: center; }
-    .invite-code { flex: 1; font-family: monospace; font-size: 1.2rem; font-weight: 700; letter-spacing: 0.08em; background: #f1f5f9; padding: 10px 14px; border-radius: 8px; }
+    .invite-code { flex: 1; font-family: monospace; font-size: 1.2rem; font-weight: 700; letter-spacing: 0.08em; background: var(--surface-2); padding: 10px 14px; border-radius: 8px; }
     .hint { font-size: 0.8rem; margin-top: 8px; }
     .pending-card { display: flex; align-items: center; gap: 12px; padding: 14px; margin-bottom: 10px; flex-wrap: wrap; }
     .info { flex: 1; min-width: 160px; }

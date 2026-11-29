@@ -83,13 +83,13 @@ import { I18nService, TranslatePipe, TranslatePluralPipe, translate } from '../.
     .plan-name { font-weight: 700; font-size: 1.1rem; }
     .price { color: var(--muted); margin-top: 2px; }
     .state { font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 20px; white-space: nowrap; }
-    .state.trial { background: #eff6ff; color: var(--primary); }
+    .state.trial { background: var(--primary-soft); color: var(--primary); }
     .state.active, .state.free { background: #dcfce7; color: var(--success); }
     .state.past_due { background: #fef3c7; color: var(--warning); }
     .state.expired { background: #fee2e2; color: var(--error); }
     .trial { margin-bottom: 16px; }
     .trial-head { margin-bottom: 8px; }
-    .progress-bar { height: 10px; background: #e2e8f0; border-radius: 6px; overflow: hidden; margin-bottom: 6px; }
+    .progress-bar { height: 10px; background: var(--border); border-radius: 6px; overflow: hidden; margin-bottom: 6px; }
     .progress-fill { height: 100%; background: var(--primary); border-radius: 6px; }
     .text { line-height: 1.5; margin-bottom: 16px; }
     .small { font-size: 0.8rem; }

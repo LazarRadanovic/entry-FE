@@ -115,9 +115,9 @@ type Tab = 'ACTIVE' | 'EXPIRED';
     .poll-meta { font-size: 0.8rem; color: var(--muted); margin-bottom: 16px; }
     .poll-option { display: block; width: 100%; text-align: left; background: none; border: none; padding: 4px 0; margin-bottom: 8px; cursor: pointer; }
     .poll-option:disabled { cursor: default; }
-    .poll-option:not(:disabled):hover .progress-bar { background: #cbd5e1; }
+    .poll-option:not(:disabled):hover .progress-bar { background: var(--border-strong); }
     .poll-option-header { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 4px; }
-    .progress-bar { height: 10px; background: #e2e8f0; border-radius: 6px; overflow: hidden; transition: background 0.15s; }
+    .progress-bar { height: 10px; background: var(--border); border-radius: 6px; overflow: hidden; transition: background 0.15s; }
     .progress-fill { height: 100%; background: var(--primary); border-radius: 6px; transition: width 0.4s ease; }
     .poll-option.voted .progress-fill { background: var(--success); }
     .poll-option.voted .poll-option-header { font-weight: 600; }

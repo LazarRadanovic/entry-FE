@@ -70,7 +70,7 @@ const MAX_BYTES = 10 * 1024 * 1024;
     }
     .add-photos:hover { border-color: var(--primary); color: var(--primary); }
     .image-previews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
-    .preview-item { position: relative; aspect-ratio: 1; border-radius: 8px; overflow: hidden; background: #f1f5f9; }
+    .preview-item { position: relative; aspect-ratio: 1; border-radius: 8px; overflow: hidden; background: var(--surface-2); }
     .preview-item img { width: 100%; height: 100%; object-fit: cover; }
     .preview-item.failed img { opacity: 0.4; }
     .uploading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.5); font-size: 24px; }

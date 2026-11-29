@@ -109,7 +109,7 @@ type Mode = 'invite' | 'create';
       cursor: pointer; transition: all 0.15s; background: white;
     }
     .choice-card:hover { border-color: #93c5fd; }
-    .choice-card.active { border-color: var(--primary); background: #eff6ff; }
+    .choice-card.active { border-color: var(--primary); background: var(--primary-soft); }
     .choice-card strong { display: block; margin-bottom: 4px; font-size: 0.95rem; }
     .choice-card span { font-size: 0.8rem; color: var(--muted); }
     #inviteCode::placeholder { text-transform: none; letter-spacing: normal; }

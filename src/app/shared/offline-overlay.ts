@@ -13,7 +13,7 @@ import { TranslatePipe } from '../core/i18n/i18n';
     @if (!online() && !dismissed()) {
       <div class="offline">
         <div class="center-card text-center">
-          <div class="big-icon" style="background:#e0e7ff;color:var(--primary)">📡</div>
+          <div class="big-icon" style="background:var(--primary-soft-strong);color:var(--primary)">📡</div>
           <h1>{{ 'offline.title' | t }}</h1>
           <p class="lead">{{ 'offline.body' | t }}</p>
           <div style="display:flex;gap:10px;justify-content:center;margin-top:28px">

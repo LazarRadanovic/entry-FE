@@ -37,7 +37,7 @@ import { applyAnnouncementEvent, datesText, hoursText, kindIcon, todayIso } from
     .icon { font-size: 18px; }
     .text { flex: 1; min-width: 0; }
     .more { font-size: 0.8rem; color: var(--muted); padding-top: 4px; }
-    .cta { display: block; text-align: center; font-size: 0.85rem; color: var(--muted); padding: 8px; margin-bottom: 12px; border: 1px dashed #cbd5e1; border-radius: var(--radius); text-decoration: none; }
+    .cta { display: block; text-align: center; font-size: 0.85rem; color: var(--muted); padding: 8px; margin-bottom: 12px; border: 1px dashed var(--border-strong); border-radius: var(--radius); text-decoration: none; }
     .cta:hover { color: var(--primary); border-color: var(--primary); }
   `,
 })

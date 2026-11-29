@@ -20,7 +20,7 @@
 /* ---- cost chips ---- */
 .cost-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px; -webkit-overflow-scrolling: touch; }
 .cost-tabs .tab { white-space: nowrap; flex-shrink: 0; }
-.add-tab { background: transparent; border: 1.5px dashed #94a3b8; color: var(--muted); }
+.add-tab { background: transparent; border: 1.5px dashed var(--border-strong); color: var(--muted); }
 
 /* ---- selected cost ---- */
 .info { padding: 16px 18px; margin-bottom: 16px; }
@@ -53,15 +53,15 @@ tfoot td, tfoot th { color: var(--muted); font-size: 0.75rem; border-bottom: non
 .apt { display: flex; align-items: center; gap: 6px; }
 .apt-label { font-weight: 700; font-size: 0.95rem; }
 .who { font-size: 0.72rem; color: var(--muted); font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.mine-tag { display: inline-block; margin-top: 2px; font-size: 0.65rem; font-weight: 700; color: var(--primary); background: #eff6ff; padding: 1px 6px; border-radius: 10px; }
+.mine-tag { display: inline-block; margin-top: 2px; font-size: 0.65rem; font-weight: 700; color: var(--primary); background: var(--primary-soft); padding: 1px 6px; border-radius: 10px; }
 
-tr.mine th, tr.mine td { background: #f8fbff; }
-tr.mine .apt-col { background: #f3f8ff; }
-.now { background: #f8fafc; }
+tr.mine th, tr.mine td { background: var(--primary-tint); }
+tr.mine .apt-col { background: var(--primary-tint); }
+.now { background: var(--bg-soft); }
 thead th.now { color: var(--primary); }
 
 .cell {
-  width: 34px; height: 34px; border-radius: 8px; border: 1.5px dashed #cbd5e1; background: white;
+  width: 34px; height: 34px; border-radius: 8px; border: 1.5px dashed var(--border-strong); background: white;
   color: white; font-weight: 800; font-size: 16px; cursor: pointer; transition: all 0.12s;
 }
 .cell:hover:not(.readonly) { border-color: var(--success); }

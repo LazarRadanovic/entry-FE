@@ -132,8 +132,8 @@ type Tab = 'ACTIVE' | 'PAST';
     .ann-note { margin-top: 10px; white-space: pre-wrap; font-size: 0.95rem; }
     .ann-author { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 0.8rem; color: var(--muted); }
     .kinds { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px; }
-    .kind { border: 1px solid #e2e8f0; background: var(--card); border-radius: 10px; padding: 10px; cursor: pointer; font-size: 0.9rem; text-align: left; }
-    .kind.active { border-color: var(--primary); background: #eff6ff; color: var(--primary); font-weight: 600; }
+    .kind { border: 1px solid var(--border); background: var(--card); border-radius: 10px; padding: 10px; cursor: pointer; font-size: 0.9rem; text-align: left; }
+    .kind.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); font-weight: 600; }
     .check { display: flex; align-items: center; gap: 8px; margin-bottom: 18px; font-size: 0.9rem; cursor: pointer; }
     .form-group textarea { min-height: 80px; }
     .hint { font-size: 0.85rem; }

@@ -45,9 +45,9 @@ import { TranslatePipe } from '../../core/i18n/i18n';
       display: flex; gap: 14px; width: 100%; text-align: left; border: none; cursor: pointer;
       background: var(--card); padding: 14px 16px; border-radius: var(--radius); margin-bottom: 10px; box-shadow: var(--shadow);
     }
-    .notif-item:hover { background: #f8fafc; }
-    .notif-item.unread { background: #eff6ff; }
-    .notif-icon { width: 40px; height: 40px; border-radius: 50%; background: #e0e7ff; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+    .notif-item:hover { background: var(--bg-soft); }
+    .notif-item.unread { background: var(--primary-soft); }
+    .notif-icon { width: 40px; height: 40px; border-radius: 50%; background: var(--primary-soft-strong); display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
     .notif-content { flex: 1; min-width: 0; }
     .notif-text { font-size: 0.9rem; line-height: 1.4; overflow-wrap: anywhere; }
     .notif-time { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }

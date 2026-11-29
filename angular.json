@@ -50,6 +50,7 @@
               }
             ],
             "styles": [
+              "node_modules/@fontsource-variable/golos-text/index.css",
               "src/styles.css"
             ]
           },
