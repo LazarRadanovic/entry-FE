@@ -56,7 +56,7 @@ import { I18nKey, I18nService, TranslatePipe } from '../core/i18n/i18n';
       @if (billing.readOnly() && !url().startsWith('/billing')) {
         @if (auth.isAdmin()) {
           <a routerLink="/billing" class="billing-banner readonly">
-            🔒 {{ 'readonly.admin' | t }} <strong>{{ 'shell.subscribe' | t }}</strong>
+            🔒 {{ readOnlyAdminText() }} <strong>{{ 'shell.subscribe' | t }}</strong>
           </a>
         } @else {
           <div class="billing-banner readonly">🔒 {{ 'readonly.resident' | t }}</div>
@@ -109,6 +109,14 @@ export class Shell implements OnInit, OnDestroy {
     ),
     { initialValue: '' },
   );
+
+  /** Read-only banner for admins: says why when the entrance never got a free trial. */
+  protected readonly readOnlyAdminText = computed(() => {
+    const reason = this.billing.billing()?.trialDeniedReason;
+    if (reason === 'ADDRESS_USED') return this.i18n.t('readonly.deniedAddress');
+    if (reason === 'PERSON_USED') return this.i18n.t('readonly.deniedPerson');
+    return this.i18n.t('readonly.admin');
+  });
 
   /** Admin reminder in the last week of the trial, or when payment needs attention. */
   protected readonly banner = computed(() => {

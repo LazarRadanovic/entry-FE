@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { adminGuard, guestGuard, memberGuard, pendingGuard, subscriptionGuard } from './core/guards';
+import { adminGuard, checkEmailGuard, guestGuard, memberGuard, pendingGuard, subscriptionGuard } from './core/guards';
 import { Shell } from './layout/shell';
 
 /** `title` values are translation keys (see core/i18n/title-strategy.ts). */
@@ -23,6 +23,30 @@ export const routes: Routes = [
     canActivate: [guestGuard],
     title: 'register.title',
     loadComponent: () => import('./pages/auth/register').then((m) => m.RegisterPage),
+  },
+  {
+    path: 'forgot-password',
+    canActivate: [guestGuard],
+    title: 'forgot.title',
+    loadComponent: () => import('./pages/auth/forgot-password').then((m) => m.ForgotPasswordPage),
+  },
+  {
+    // opened from the email link; works logged in or out
+    path: 'reset-password',
+    title: 'reset.title',
+    loadComponent: () => import('./pages/auth/reset-password').then((m) => m.ResetPasswordPage),
+  },
+  {
+    path: 'check-email',
+    canActivate: [checkEmailGuard],
+    title: 'checkEmail.title',
+    loadComponent: () => import('./pages/auth/check-email').then((m) => m.CheckEmailPage),
+  },
+  {
+    // opened from the email link, possibly on another device where nobody is logged in
+    path: 'verify-email',
+    title: 'verifyEmail.title',
+    loadComponent: () => import('./pages/auth/verify-email').then((m) => m.VerifyEmailPage),
   },
   {
     path: 'pending',

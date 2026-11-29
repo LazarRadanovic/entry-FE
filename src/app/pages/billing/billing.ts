@@ -53,7 +53,13 @@ import { I18nService, TranslatePipe, TranslatePluralPipe, translate } from '../.
             <div class="warn">{{ 'billing.pastDue' | t }}</div>
           }
           @case ('EXPIRED') {
-            <div class="danger"><strong>{{ 'billing.expiredBold' | t }}</strong>{{ 'billing.expiredText' | t }}</div>
+            @if (b.trialDeniedReason) {
+              <div class="danger">
+                <strong>{{ 'billing.expiredBold' | t }}</strong> {{ (b.trialDeniedReason === 'ADDRESS_USED' ? 'billing.deniedAddress' : 'billing.deniedPerson') | t }}
+              </div>
+            } @else {
+              <div class="danger"><strong>{{ 'billing.expiredBold' | t }}</strong>{{ 'billing.expiredText' | t }}</div>
+            }
           }
         }
 

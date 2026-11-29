@@ -39,6 +39,8 @@ import { LangSwitch } from '../../shared/lang-switch';
           </button>
         </form>
 
+        <div class="links"><a routerLink="/forgot-password">{{ 'login.forgot' | t }}</a></div>
+
         <div class="links">
           {{ 'login.noAccount' | t }} <a routerLink="/register">{{ 'login.create' | t }}</a>
         </div>

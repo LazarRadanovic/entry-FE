@@ -3,11 +3,15 @@ import { CanActivateChildFn, CanActivateFn, Router } from '@angular/router';
 import { AuthService } from './auth.service';
 import { BillingService } from './billing.service';
 
-/** Logged-in, approved members. Pending users go to /pending, anonymous users to /login. */
+/**
+ * Logged-in, approved members with a confirmed email. Unconfirmed users go to /check-email,
+ * pending users to /pending, anonymous users to /login.
+ */
 export const memberGuard: CanActivateFn = () => {
   const auth = inject(AuthService);
   const router = inject(Router);
   if (!auth.isLoggedIn()) return router.parseUrl('/login');
+  if (!auth.isEmailVerified()) return router.parseUrl('/check-email');
   if (!auth.isActive()) return router.parseUrl('/pending');
   return true;
 };
@@ -22,7 +26,17 @@ export const pendingGuard: CanActivateFn = () => {
   const auth = inject(AuthService);
   const router = inject(Router);
   if (!auth.isLoggedIn()) return router.parseUrl('/login');
+  if (!auth.isEmailVerified()) return router.parseUrl('/check-email');
   if (auth.isActive()) return router.parseUrl('/feed');
+  return true;
+};
+
+/** "Check your email" page: only for logged-in users who have not confirmed their email yet. */
+export const checkEmailGuard: CanActivateFn = () => {
+  const auth = inject(AuthService);
+  const router = inject(Router);
+  if (!auth.isLoggedIn()) return router.parseUrl('/login');
+  if (auth.isEmailVerified()) return router.parseUrl(auth.homeUrl());
   return true;
 };
 

@@ -87,10 +87,28 @@ type Mode = 'invite' | 'create';
               <label for="entranceName">{{ 'register.entranceName' | t }}</label>
               <input id="entranceName" formControlName="entranceName" [placeholder]="'register.entranceNamePh' | t" />
             </div>
-            <div class="form-group">
-              <label for="entranceAddress">{{ 'register.address' | t }}</label>
-              <input id="entranceAddress" formControlName="entranceAddress" [placeholder]="'register.addressPh' | t" />
+            <div class="row">
+              <div class="form-group grow">
+                <label for="street">{{ 'register.street' | t }}</label>
+                <input id="street" formControlName="street" [placeholder]="'register.streetPh' | t"
+                       autocomplete="address-line1" />
+              </div>
+              <div class="form-group">
+                <label for="houseNumber">{{ 'register.houseNumber' | t }}</label>
+                <input id="houseNumber" formControlName="houseNumber" [placeholder]="'register.houseNumberPh' | t" />
+              </div>
             </div>
+            <div class="row">
+              <div class="form-group">
+                <label for="entranceNumber">{{ 'register.entranceNumber' | t }}</label>
+                <input id="entranceNumber" formControlName="entranceNumber" [placeholder]="'register.entranceNumberPh' | t" />
+              </div>
+              <div class="form-group grow">
+                <label for="city">{{ 'register.city' | t }}</label>
+                <input id="city" formControlName="city" [placeholder]="'register.cityPh' | t" autocomplete="address-level2" />
+              </div>
+            </div>
+            <p class="hint">{{ 'register.addressHint' | t }}</p>
           }
 
           <button type="submit" class="btn btn-primary btn-block" style="margin-top:8px" [disabled]="loading()">
@@ -113,6 +131,8 @@ type Mode = 'invite' | 'create';
     .choice-card strong { display: block; margin-bottom: 4px; font-size: 0.95rem; }
     .choice-card span { font-size: 0.8rem; color: var(--muted); }
     #inviteCode::placeholder { text-transform: none; letter-spacing: normal; }
+    .row .grow { flex: 2; }
+    .hint { font-size: 0.8rem; color: var(--muted); margin: -4px 0 16px; line-height: 1.4; }
   `,
 })
 export class RegisterPage {
@@ -136,14 +156,19 @@ export class RegisterPage {
     apartment: ['', Validators.required],
     inviteCode: [''],
     entranceName: [''],
-    entranceAddress: [''],
+    street: [''],
+    houseNumber: [''],
+    entranceNumber: [''],
+    city: [''],
   });
 
   protected submit(): void {
     const v = this.form.getRawValue();
     const missing =
       this.form.invalid ||
-      (this.mode() === 'invite' ? !v.inviteCode.trim() : !v.entranceName.trim() || !v.entranceAddress.trim());
+      (this.mode() === 'invite'
+        ? !v.inviteCode.trim()
+        : [v.entranceName, v.street, v.houseNumber, v.city].some((f) => !f.trim()));
     if (missing) {
       this.error.set(
         this.form.controls.password.hasError('minlength')
@@ -162,7 +187,15 @@ export class RegisterPage {
       apartment: v.apartment,
       ...(this.mode() === 'invite'
         ? { inviteCode: v.inviteCode.replace(/[\s-]/g, '').toUpperCase() }
-        : { newEntrance: { name: v.entranceName, address: v.entranceAddress } }),
+        : {
+            newEntrance: {
+              name: v.entranceName,
+              street: v.street,
+              houseNumber: v.houseNumber,
+              entranceNumber: v.entranceNumber.trim() || undefined,
+              city: v.city,
+            },
+          }),
     };
 
     this.loading.set(true);

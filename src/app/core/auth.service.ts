@@ -15,7 +15,7 @@ export interface RegisterRequest {
   floor: string;
   apartment: string;
   inviteCode?: string;
-  newEntrance?: { name: string; address: string };
+  newEntrance?: { name: string; street: string; houseNumber: string; entranceNumber?: string; city: string };
 }
 
 /**
@@ -35,6 +35,7 @@ export class AuthService {
   readonly user = signal<User | null>(null);
   readonly isLoggedIn = computed(() => this.user() !== null);
   readonly isActive = computed(() => this.user()?.status === 'ACTIVE');
+  readonly isEmailVerified = computed(() => this.user()?.emailVerified === true);
   readonly isAdmin = computed(() => this.user()?.role === 'ENTRANCE_ADMIN');
 
   get accessToken(): string | null {
@@ -83,6 +84,25 @@ export class AuthService {
     return firstValueFrom(this.refresh());
   }
 
+  /** Redeems the link from the verification email (works logged out too). */
+  verifyEmail(token: string): Observable<void> {
+    return this.http.post<void>('/api/auth/verify-email', { token });
+  }
+
+  resendVerification(): Observable<void> {
+    return this.http.post<void>('/api/users/me/verification-email', {});
+  }
+
+  /** Always succeeds; the server never says whether the account exists. */
+  forgotPassword(email: string): Observable<void> {
+    return this.http.post<void>('/api/auth/forgot-password', { email });
+  }
+
+  /** Ends every session of the user; they sign in again with the new password. */
+  resetPassword(token: string, password: string): Observable<void> {
+    return this.http.post<void>('/api/auth/reset-password', { token, password });
+  }
+
   reloadMe(): Observable<User> {
     return this.http.get<User>('/api/users/me').pipe(tap((u) => this.user.set(u)));
   }
@@ -104,6 +124,7 @@ export class AuthService {
 
   /** Where to go after login/registration. */
   homeUrl(): string {
+    if (!this.isEmailVerified()) return '/check-email';
     return this.isActive() ? '/feed' : '/pending';
   }
 

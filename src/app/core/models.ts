@@ -12,6 +12,7 @@ export interface EntranceSummary {
 export interface User {
   id: string;
   email: string;
+  emailVerified: boolean;
   firstName: string;
   lastName: string;
   floor: string;
@@ -200,6 +201,8 @@ export interface NotificationSettings {
 
 export type BillingState = 'TRIAL' | 'ACTIVE' | 'PAST_DUE' | 'EXPIRED' | 'FREE';
 
+export type TrialDeniedReason = 'ADDRESS_USED' | 'PERSON_USED';
+
 export interface Billing {
   enabled: boolean;
   state: BillingState;
@@ -207,6 +210,8 @@ export interface Billing {
   readOnly: boolean;
   trialEndsAt: string;
   trialDaysLeft: number | null;
+  /** Set when the entrance never got a free trial: this address or this admin already had one. */
+  trialDeniedReason: TrialDeniedReason | null;
   currentPeriodEnd: string | null;
   cancelAtPeriodEnd: boolean;
   priceLabel: string | null;
