@@ -219,7 +219,7 @@ export interface Billing {
   canManage: boolean;
 }
 
-export type CostType = 'PER_APARTMENT' | 'BY_AREA';
+export type CostType = 'PER_APARTMENT' | 'BY_AREA' | 'PER_M2';
 export type CostRecurrence = 'MONTHLY' | 'ONE_TIME';
 
 /** An apartment. residents: app users living there (empty for admin-added apartments). */
@@ -237,7 +237,7 @@ export interface Cost {
   name: string;
   description: string | null;
   type: CostType;
-  /** Per-apartment amount (PER_APARTMENT) or the total to split (BY_AREA). */
+  /** Per-apartment amount (PER_APARTMENT), the total to split (BY_AREA) or the price per m² (PER_M2). */
   amount: number;
   currency: string;
   recurrence: CostRecurrence;
@@ -245,7 +245,7 @@ export interface Cost {
   /** Assigned apartments; empty when appliesToAll. */
   unitIds: string[];
   dueDate: string | null;
-  /** BY_AREA cost with an apartment without area: shares can't be computed. */
+  /** BY_AREA / PER_M2 cost with an apartment without area: shares can't be computed. */
   missingArea: boolean;
 }
 
@@ -283,7 +283,14 @@ export interface CostTable {
 export interface MyCost {
   cost: Cost;
   share: number | null;
+  /** Sum of all assigned apartments' shares; null when an area is missing. */
+  total: number | null;
+  /** My apartment's payments, per slot. */
   paid: (string | null)[];
+  /** Apartments the cost applies to. */
+  units: number;
+  /** Per slot (month, or one for one-time costs): how many apartments have paid. */
+  paidCount: number[];
 }
 
 export interface MyCosts {

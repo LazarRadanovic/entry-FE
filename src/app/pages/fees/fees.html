@@ -14,14 +14,13 @@
       <div class="card mine-card">
         <div class="mine-head">
           <h2>{{ 'fees.mineTitle' | t }}</h2>
-          <span class="muted">{{ 'fees.mineApt' | t: { label: m.floor + '/' + m.apartment } }}</span>
         </div>
         @for (item of m.costs; track item.cost.id) {
           @let st = myStatus(item);
           <button class="mine-row" (click)="select(item.cost)">
             <span class="mine-name">{{ item.cost.name }}</span>
             <span class="mine-amount">
-              @if (item.share != null) { {{ money(item.share, item.cost.currency) }} } @else { – }
+              @if (item.total != null) { {{ money(item.total, item.cost.currency) }} } @else { – }
             </span>
             <span class="status" [class.ok]="st.paid">{{ st.text }}</span>
           </button>
@@ -138,7 +137,7 @@
           <tfoot>
             <tr>
               <th class="apt-col">Σ</th>
-              @if (byArea()) { <td class="share-col">{{ money(t.cost.amount, t.cost.currency) }}</td> }
+              @if (byArea()) { <td class="share-col">{{ money(sharesTotal(), t.cost.currency) }}</td> }
               @for (s of slots(); track s.index) {
                 <td [class.now]="!oneTime() && s.index === currentMonth()">{{ paidPerSlot()[$index] }}/{{ t.rows.length }}</td>
               }
@@ -233,12 +232,13 @@
         <div class="choices">
           <label><input type="radio" name="type" value="PER_APARTMENT" [(ngModel)]="e.form.type" /> {{ 'fees.typePerApartment' | t }}</label>
           <label><input type="radio" name="type" value="BY_AREA" [(ngModel)]="e.form.type" /> {{ 'fees.typeByArea' | t }}</label>
+          <label><input type="radio" name="type" value="PER_M2" [(ngModel)]="e.form.type" /> {{ 'fees.typePerM2' | t }}</label>
         </div>
       </div>
 
       <div class="row">
         <div class="form-group">
-          <label for="ca">{{ (e.form.type === 'BY_AREA' ? 'fees.amountTotal' : 'fees.amountPerApartment') | t }}</label>
+          <label for="ca">{{ (e.form.type === 'BY_AREA' ? 'fees.amountTotal' : e.form.type === 'PER_M2' ? 'fees.amountPerM2' : 'fees.amountPerApartment') | t }}</label>
           <input id="ca" name="amount" type="number" min="0" step="0.01" inputmode="decimal" [(ngModel)]="e.form.amount" />
         </div>
         <div class="form-group currency">

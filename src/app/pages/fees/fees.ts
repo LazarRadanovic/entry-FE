@@ -66,7 +66,15 @@ export class FeesPage implements OnInit {
 
   protected readonly selected = computed(() => this.table()?.cost ?? null);
   protected readonly oneTime = computed(() => this.selected()?.recurrence === 'ONE_TIME');
-  protected readonly byArea = computed(() => this.selected()?.type === 'BY_AREA');
+  /** Shares depend on apartment area: show the share and m² column. */
+  protected readonly byArea = computed(() => this.selected()?.type === 'BY_AREA' || this.selected()?.type === 'PER_M2');
+
+  /** Sum of all shares (for PER_M2 it isn't the cost amount). */
+  protected readonly sharesTotal = computed(() => {
+    const t = this.table();
+    if (!t) return 0;
+    return t.cost.type === 'PER_M2' ? t.rows.reduce((sum, r) => sum + (r.share ?? 0), 0) : t.cost.amount;
+  });
 
   /** One slot per month, or a single slot for one-time costs. */
   protected readonly slots = computed(() =>
@@ -146,7 +154,7 @@ export class FeesPage implements OnInit {
         description: null,
         type: 'PER_APARTMENT',
         amount: 0,
-        currency: this.costs()?.[0]?.currency ?? 'RSD',
+        currency: 'EUR',
         recurrence: 'MONTHLY',
         dueDate: null,
         appliesToAll: true,
@@ -272,25 +280,32 @@ export class FeesPage implements OnInit {
 
   protected amountText(c: Cost): string {
     const amount = this.money(c.amount, c.currency);
+    const once = c.recurrence === 'ONE_TIME';
     const key =
       c.type === 'BY_AREA'
-        ? c.recurrence === 'ONE_TIME' ? 'fees.byAreaOnce' : 'fees.byAreaMonthly'
-        : c.recurrence === 'ONE_TIME' ? 'fees.perApartmentOnce' : 'fees.perApartmentMonthly';
+        ? once ? 'fees.byAreaOnce' : 'fees.byAreaMonthly'
+        : c.type === 'PER_M2'
+          ? once ? 'fees.perM2Once' : 'fees.perM2Monthly'
+          : once ? 'fees.perApartmentOnce' : 'fees.perApartmentMonthly';
     return this.i18n.t(key, { amount });
   }
 
   /** "Paid this month" / "Paid 3/12 months" / "Paid" for one item of "My costs". */
   protected myStatus(item: MyCost): { paid: boolean; text: string } {
+    const all = (slot: number) => item.units > 0 && item.paidCount[slot] === item.units;
+    const partial = (slot: number) => ({ paid: item.paidCount[slot], total: item.units });
     if (item.cost.recurrence === 'ONE_TIME') {
-      const paid = !!item.paid[0];
-      return { paid, text: this.i18n.t(paid ? 'fees.paidCol' : 'fees.notPaid') };
+      return all(0)
+        ? { paid: true, text: this.i18n.t('fees.paidCol') }
+        : { paid: false, text: this.i18n.t('fees.aptsPaid', partial(0)) };
     }
     const m = this.currentMonth();
     if (m >= 0) {
-      const paid = !!item.paid[m];
-      return { paid, text: this.i18n.t(paid ? 'fees.thisMonthPaid' : 'fees.thisMonthUnpaid') };
+      return all(m)
+        ? { paid: true, text: this.i18n.t('fees.thisMonthPaid') }
+        : { paid: false, text: this.i18n.t('fees.thisMonthAptsPaid', partial(m)) };
     }
-    const count = item.paid.filter((p) => p).length;
+    const count = item.paidCount.filter((_, i) => all(i)).length;
     return { paid: count === 12, text: this.i18n.t('fees.monthsPaid', { paid: count }) };
   }
 
